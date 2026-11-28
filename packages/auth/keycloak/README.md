@@ -207,7 +207,7 @@ The easiest way to wire it up is dropping `<SessionMonitor />` into a root `+lay
 <SessionMonitor />
 ```
 
-Import it from `@escendit/sveltekit-auth-keycloak/client`, the browser-only entry: the package root also exports `OidcMiddleware`, which pulls server-only modules (`openid-client`, and the session store's `import("bun")`) into the client bundle and breaks the build. The client entry exports `SessionMonitor`, `createSessionMonitor` and `parseSessionCheckMessage` with their types.
+Import it from `@escendit/sveltekit-auth-keycloak/client`, the browser-only entry: the package root also exports `OidcMiddleware`, which pulls server-only modules (`openid-client`, and the session store's `import("bun")`) into the client bundle and breaks the build. The client entry exports `SessionMonitor`, `createSessionMonitor` and `parseSessionCheckMessage` with their types; it needs a Svelte-aware bundler for the component.
 
 By default this fetches `session.endpoint` (`/.oidc/session`) on mount, does nothing if unauthenticated or the OP doesn't support Session Management, and otherwise starts polling and redirects to `/.oidc/signout` when Keycloak reports the session changed. All of that is overridable via props:
 
@@ -227,10 +227,10 @@ By default this fetches `session.endpoint` (`/.oidc/session`) on mount, does not
 
 ### Lower-level: `createSessionMonitor`
 
-`SessionMonitor` is a thin wrapper around `createSessionMonitor`, which is framework-agnostic (no SvelteKit dependency) and available directly if you need more control than the component's props give you - a custom fetch/caching strategy for the session data, or usage outside Svelte entirely:
+`SessionMonitor` is a thin wrapper around `createSessionMonitor`, which is framework-agnostic (no SvelteKit dependency) and available directly if you need more control than the component's props give you - a custom fetch/caching strategy for the session data, or usage outside Svelte entirely. It's published on its own as `@escendit/sveltekit-auth-keycloak/session-check`, a plain ES module with no Svelte or server code:
 
 ```ts
-import { createSessionMonitor } from '@escendit/sveltekit-auth-keycloak/client';
+import { createSessionMonitor } from '@escendit/sveltekit-auth-keycloak/session-check';
 
 const session = await fetch('/.oidc/session').then((r) => r.json());
 

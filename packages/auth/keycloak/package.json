@@ -36,6 +36,10 @@
     "./client": {
       "types": "./dist/client.d.ts",
       "svelte": "./dist/client.js"
+    },
+    "./session-check": {
+      "types": "./dist/checkSession.d.ts",
+      "default": "./dist/checkSession.js"
     }
   },
   "peerDependencies": {

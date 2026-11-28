@@ -18,7 +18,8 @@ describe("client entry", () => {
     it("exports the session monitor without loading server-only modules", async () => {
         const client = await import("$lib/client.js");
 
-        expect(client.SessionMonitor).toBeDefined();
+        // A Svelte 5 component compiles to a function.
+        expect(client.SessionMonitor).toBeTypeOf("function");
         expect(client.createSessionMonitor).toBeTypeOf("function");
         expect(client.parseSessionCheckMessage).toBeTypeOf("function");
     });
@@ -27,6 +28,13 @@ describe("client entry", () => {
         expect(packageJson.exports).toHaveProperty("./client", {
             types: "./dist/client.d.ts",
             svelte: "./dist/client.js",
+        });
+    });
+
+    it("publishes the framework-agnostic monitor as ./session-check, without Svelte", () => {
+        expect(packageJson.exports).toHaveProperty("./session-check", {
+            types: "./dist/checkSession.d.ts",
+            default: "./dist/checkSession.js",
         });
     });
 });
