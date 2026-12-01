@@ -43,7 +43,7 @@
   "devDependencies": {
     "@sveltejs/adapter-auto": "^7.0.0",
     "@sveltejs/kit": "^2.62.0",
-    "@sveltejs/package": "^2.5.4",
+    "@sveltejs/package": "^3.0.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.0",
     "@vitest/browser": "^4.0.8",
     "playwright": "^1.56.1",
