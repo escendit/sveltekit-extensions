@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { createSessionMonitor, type SessionMonitorHandle } from '$lib/checkSession.js';
+	import { createSessionMonitor, type SessionMonitorHandle } from '#lib/checkSession.js';
 
 	type Props = {
 		/** GET endpoint that returns the current session's Session Management data. */

@@ -1,10 +1,10 @@
-import type {Handle, InternalMiddlewareHandle, InternalOidcConfig, Middleware, OidcConfig} from "$lib/types.js";
+import type {Handle, InternalMiddlewareHandle, InternalOidcConfig, Middleware, OidcConfig} from "#lib/types.js";
 import type {RequestEvent} from "@sveltejs/kit";
 import type {ISessionStore} from "@escendit/sveltekit-session";
 import {json} from "@sveltejs/kit";
 import {sequence} from "@sveltejs/kit/hooks";
 import {SessionMiddleware} from "@escendit/sveltekit-session";
-import {Defaults} from "$lib/config.js";
+import {Defaults} from "#lib/config.js";
 import * as client from "openid-client";
 import * as jose from "jose";
 
@@ -162,7 +162,9 @@ const RefreshIdentity = async (
 
 const OidcMiddleware: Middleware = (config?: OidcConfig): Handle => {
 
-    let configuredConfig: InternalOidcConfig = {
+    // oidcConfiguration and remoteJWKSet are assigned below, once the remaining config
+    // has been merged and discovery can be started.
+    let configuredConfig = {
         ...Defaults,
         cookie: {
             ...Defaults.cookie,
@@ -182,7 +184,7 @@ const OidcMiddleware: Middleware = (config?: OidcConfig): Handle => {
         backchannelLogout: {
             ...Defaults.backchannelLogout,
         },
-    };
+    } as InternalOidcConfig;
 
     if (config?.cookie !== undefined) {
         if (config.cookie.name !== undefined) {
@@ -663,7 +665,7 @@ const handleSignOutEndpoint: Handle = async ({event}) => {
 
 /**
  * Feeds the client-side OpenID Connect Session Management 1.0 iframe-polling loop
- * (`createSessionMonitor` in `$lib/client`) the pieces it needs to talk to the OP's
+ * (`createSessionMonitor` in `#lib/client`) the pieces it needs to talk to the OP's
  * check_session_iframe directly: the discovered iframe URL, the client_id, and the
  * session_state issued alongside the current tokens. Deliberately has no server-side
  * effect (no session read/write beyond a lookup) - it's a read-only bridge between the

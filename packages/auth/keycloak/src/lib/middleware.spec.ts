@@ -2,17 +2,19 @@ import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 import * as client from 'openid-client';
 import * as jose from 'jose';
 import type { ISessionStore } from '@escendit/sveltekit-session';
-import type { Handle, RequestEvent } from '@sveltejs/kit';
+import type { RequestEvent } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
 // @sveltejs/kit's own `sequence()` (used internally by both SessionMiddleware and
 // OidcMiddleware) reads the current request out of an AsyncLocalStorage-backed "request
 // store" rather than purely off the event argument. Outside of SvelteKit's own server
 // request handling nothing ever establishes that store, so a hand-constructed event alone
 // isn't enough to invoke a sequence()-composed Handle - this is the same internal entry
 // point SvelteKit's server runtime uses to set it up before calling `handle`.
+// @ts-expect-error Kit 3 maps this internal subpath's `types` to a file that doesn't declare it.
 import { with_request_store } from '@sveltejs/kit/internal/server';
 import { OidcMiddleware } from './middleware.js';
 
-type Resolve = (event: RequestEvent) => Promise<Response>;
+type Resolve = (event: never) => Promise<Response>;
 
 const invokeHandle = (handle: Handle, event: RequestEvent, resolve: Resolve) => {
 	const state = {
