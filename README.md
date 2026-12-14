@@ -3,7 +3,7 @@
 A small monorepo of SvelteKit add‑ons maintained by Escendit. Each package lives under `packages/` with its own README, build, and release setup.
 
 - Monorepo tooling: npm Workspaces + Lerna
-- Runtime targets: Svelte 5 and SvelteKit 2 or 3-next (see each package for details)
+- Runtime targets: Svelte 5 and SvelteKit 3 (see each package for details)
 
 ## Packages
 

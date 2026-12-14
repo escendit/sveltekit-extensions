@@ -2,7 +2,7 @@
 
 Keycloak/OpenID Connect authentication middleware for SvelteKit. It composes with `@escendit/sveltekit-session` to manage a secure session and performs the OIDC Authorization Code flow with PKCE using `openid-client` under the hood.
 
-Works with SvelteKit 2 or 3-next and Svelte 5.
+Works with SvelteKit 3 and Svelte 5.
 
 ## Features
 
@@ -28,7 +28,9 @@ bun add @escendit/sveltekit-auth-keycloak @escendit/sveltekit-session
 
 Peer/runtime expectations:
 - `svelte@^5`
-- `@sveltejs/kit@^2.62.0 || ^3.0.0-next.25` (your app)
+- `@sveltejs/kit@^3` (your app)
+
+> Requires SvelteKit 3. Apps still on SvelteKit 2 should stay on the previous release of this package.
 
 ## Quick start
 
@@ -36,8 +38,7 @@ Add the middleware to your `src/hooks.server.ts`:
 
 ```ts
 // src/hooks.server.ts
-import { sequence } from '@sveltejs/kit/hooks';
-import type { Handle } from '@sveltejs/kit';
+import { sequence, type Handle } from '@sveltejs/kit/hooks';
 import { OidcMiddleware } from '@escendit/sveltekit-auth-keycloak';
 
 export const handle: Handle = sequence(
@@ -50,10 +51,6 @@ export const handle: Handle = sequence(
   })
 );
 ```
-
-> On SvelteKit 3-next, `Handle` is exported from `@sveltejs/kit/hooks` instead of
-> `@sveltejs/kit` — swap the import path above accordingly (`import type { Handle } from
-> '@sveltejs/kit/hooks';`). `OidcMiddleware`'s own return type is compatible with either.
 
 Provide a sign-in link somewhere in your app (defaults shown below):
 
