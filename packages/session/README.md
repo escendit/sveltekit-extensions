@@ -133,6 +133,8 @@ export const handle = sequence(
 
 This library keeps the session store minimal by design. If you want to associate an identity (e.g., after login), create and reuse the same store instance you pass into the middleware.
 
+> The examples below import from `#lib`, SvelteKit 3's default alias for `src/lib`. It comes from the `imports` field in your app's `package.json` (`"#lib/*": "./src/lib/*"`).
+
 ```ts
 // src/lib/session-store.ts
 import { InMemorySessionStore } from '@escendit/sveltekit-session';
@@ -143,7 +145,7 @@ export const sessionStore = new InMemorySessionStore();
 // src/hooks.server.ts
 import { sequence } from '@sveltejs/kit/hooks';
 import { SessionMiddleware } from '@escendit/sveltekit-session';
-import { sessionStore } from '$lib/session-store';
+import { sessionStore } from '#lib/session-store.js';
 
 export const handle = sequence(
   SessionMiddleware({ sessionStore })
@@ -153,7 +155,7 @@ export const handle = sequence(
 ```ts
 // src/routes/login/+page.server.ts (example)
 import type { Actions } from './$types';
-import { sessionStore } from '$lib/session-store';
+import { sessionStore } from '#lib/session-store.js';
 
 export const actions: Actions = {
   default: async ({ locals }) => {
@@ -184,7 +186,7 @@ export const sessionStore = new RedisSessionStore();
 // src/hooks.server.ts
 import { sequence } from '@sveltejs/kit/hooks';
 import { SessionMiddleware } from '@escendit/sveltekit-session';
-import { sessionStore } from '$lib/session-store';
+import { sessionStore } from '#lib/session-store.js';
 
 export const handle = sequence(
   SessionMiddleware({ sessionStore, cookie: { name: 'sid' }, expireIn: 60 * 60 })
