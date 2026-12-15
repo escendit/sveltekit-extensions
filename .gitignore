@@ -140,3 +140,5 @@ vite.config.ts.timestamp-*
 
 # JetBrains
 .idea/
+# SvelteKit adapter build output
+packages/**/build/

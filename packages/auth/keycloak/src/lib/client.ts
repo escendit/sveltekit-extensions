@@ -7,8 +7,8 @@ import {
     type SessionMonitorHandle,
     type SessionMonitorOptions,
     type SessionCheckStatus,
-} from "$lib/checkSession.js";
-import SessionMonitor from "$lib/SessionMonitor.svelte";
+} from "#lib/checkSession.js";
+import SessionMonitor from "#lib/SessionMonitor.svelte";
 
 export {
     createSessionMonitor,

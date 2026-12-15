@@ -25,7 +25,9 @@ bun add @escendit/sveltekit-session
 
 Peer dependencies:
 - `svelte@^5`
-- `@sveltejs/kit@^2.62.0 || ^3.0.0-next.25` (app peer, used by you)
+- `@sveltejs/kit@^3` (app peer, used by you)
+
+> Requires SvelteKit 3. Apps still on SvelteKit 2 should stay on the previous release of this package.
 
 Notes:
 - The default in‑memory store works everywhere (Node/Bun) and is great for local development.
@@ -37,8 +39,7 @@ Add the middleware to your `src/hooks.server.ts`:
 
 ```ts
 // src/hooks.server.ts
-import { sequence } from '@sveltejs/kit/hooks';
-import type { Handle } from '@sveltejs/kit';
+import { sequence, type Handle } from '@sveltejs/kit/hooks';
 import { SessionMiddleware } from '@escendit/sveltekit-session';
 
 export const handle: Handle = sequence(
@@ -48,10 +49,6 @@ export const handle: Handle = sequence(
   })
 );
 ```
-
-> On SvelteKit 3-next, `Handle` is exported from `@sveltejs/kit/hooks` instead of
-> `@sveltejs/kit` — swap the import path above accordingly (`import type { Handle } from
-> '@sveltejs/kit/hooks';`). `SessionMiddleware`'s own return type is compatible with either.
 
 Access the session in your endpoints or load functions via `event.locals`:
 
@@ -136,6 +133,8 @@ export const handle = sequence(
 
 This library keeps the session store minimal by design. If you want to associate an identity (e.g., after login), create and reuse the same store instance you pass into the middleware.
 
+> The examples below import from `#lib`, SvelteKit 3's default alias for `src/lib`. It comes from the `imports` field in your app's `package.json` (`"#lib/*": "./src/lib/*"`).
+
 ```ts
 // src/lib/session-store.ts
 import { InMemorySessionStore } from '@escendit/sveltekit-session';
@@ -146,7 +145,7 @@ export const sessionStore = new InMemorySessionStore();
 // src/hooks.server.ts
 import { sequence } from '@sveltejs/kit/hooks';
 import { SessionMiddleware } from '@escendit/sveltekit-session';
-import { sessionStore } from '$lib/session-store';
+import { sessionStore } from '#lib/session-store.js';
 
 export const handle = sequence(
   SessionMiddleware({ sessionStore })
@@ -156,7 +155,7 @@ export const handle = sequence(
 ```ts
 // src/routes/login/+page.server.ts (example)
 import type { Actions } from './$types';
-import { sessionStore } from '$lib/session-store';
+import { sessionStore } from '#lib/session-store.js';
 
 export const actions: Actions = {
   default: async ({ locals }) => {
@@ -187,7 +186,7 @@ export const sessionStore = new RedisSessionStore();
 // src/hooks.server.ts
 import { sequence } from '@sveltejs/kit/hooks';
 import { SessionMiddleware } from '@escendit/sveltekit-session';
-import { sessionStore } from '$lib/session-store';
+import { sessionStore } from '#lib/session-store.js';
 
 export const handle = sequence(
   SessionMiddleware({ sessionStore, cookie: { name: 'sid' }, expireIn: 60 * 60 })

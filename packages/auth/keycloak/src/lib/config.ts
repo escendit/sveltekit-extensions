@@ -1,7 +1,11 @@
-import type {InternalOidcConfig, InternalMiddlewareHandle} from "$lib/types.js";
+import type {InternalOidcConfig, InternalMiddlewareHandle} from "#lib/types.js";
 import {InMemorySessionStore, DefaultSessionHasher, DefaultSessionGenerator} from "@escendit/sveltekit-session";
 
-const Defaults: InternalOidcConfig = {
+/**
+ * Static defaults. The discovered `oidcConfiguration` and `remoteJWKSet` promises are
+ * resolved per middleware instance in OidcMiddleware, so they have no default.
+ */
+const Defaults: Omit<InternalOidcConfig, "oidcConfiguration" | "remoteJWKSet"> = {
     cookie: {
         name: "session.id",
         secure: true,

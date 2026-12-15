@@ -1,6 +1,6 @@
 import {sequence} from '@sveltejs/kit/hooks';
-import {type Handle} from '$lib/types.js';
-import {OidcMiddleware} from "$lib/middleware.js";
+import {type Handle} from '#lib/types.js';
+import {OidcMiddleware} from "#lib/middleware.js";
 import * as process from "node:process";
 
 // IMPORTANT: This is example/demo configuration. In production:

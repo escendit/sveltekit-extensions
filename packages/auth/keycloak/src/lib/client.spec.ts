@@ -10,13 +10,13 @@ vi.mock("@escendit/sveltekit-session", () => {
 vi.mock("openid-client", () => {
     throw new Error("the client entry imported openid-client");
 });
-vi.mock("$lib/middleware.js", () => {
+vi.mock("#lib/middleware.js", () => {
     throw new Error("the client entry imported the middleware");
 });
 
 describe("client entry", () => {
     it("exports the session monitor without loading server-only modules", async () => {
-        const client = await import("$lib/client.js");
+        const client = await import("#lib/client.js");
 
         // A Svelte 5 component compiles to a function.
         expect(client.SessionMonitor).toBeTypeOf("function");

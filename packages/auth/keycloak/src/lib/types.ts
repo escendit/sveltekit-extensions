@@ -3,20 +3,9 @@ import {type ISessionHasher} from "@escendit/sveltekit-session";
 import {type ISessionGenerator} from "@escendit/sveltekit-session";
 import type {SessionConfig} from "@escendit/sveltekit-session";
 import type {RequestEvent} from "@sveltejs/kit";
+import type {Handle} from "@sveltejs/kit/hooks";
 import type {Configuration} from "openid-client";
 import type {RemoteJWKSet} from "jose";
-
-/**
- * Similar to @sveltejs/kit's `Handle` type, but intentionally widens `resolve`'s options
- * parameter to `any` instead of `ResolveOptions`. Defined locally rather than imported
- * because its export path moved from `@sveltejs/kit` (v2) to `@sveltejs/kit/hooks` (v3)
- * with no compatibility re-export either direction, so no single static import can satisfy
- * both peer ranges we support.
- */
-type Handle = (input: {
-    event: RequestEvent;
-    resolve: (event: RequestEvent, opts?: any) => MaybePromise<Response>;
-}) => MaybePromise<Response>;
 
 type Middleware = (config?: OidcConfig) => Handle;
 /**
@@ -115,7 +104,7 @@ type MaybePromise<T> = T | Promise<T>;
 type InternalMiddlewareHandle = (
     input: {
         event: RequestEvent;
-        resolve: (event: RequestEvent, opts?: any) => MaybePromise<Response>;
+        resolve: (event: RequestEvent, opts?: any) => Promise<Response>;
     },
     options: InternalOidcConfig
 ) => MaybePromise<Response>;
